@@ -15,8 +15,8 @@ CREATE TABLE transactions (
     type ENUM('income', 'expense') NOT NULL,
     transaction_date DATE NOT NULL,
     category_id INT NOT NULL,
-    CONSTRAINT fk_transactions_category
-        FOREIGN KEY (category_id) REFERENCES categories(id)
+    CONSTRAINT fk_transactions_category -- optionel si ne pas utliser constraint le champ prend un nom aleatoir
+        FOREIGN KEY (category_id) REFERENCES categories(id)  -- cle etranger il prend les valeur avec un autre table reference difini ou il prend la valeur 
 );
 INSERT INTO categories (name, description) VALUES
 ('Alimentation', 'Courses, repas et produits alimentaires'),
@@ -26,7 +26,6 @@ INSERT INTO categories (name, description) VALUES
 ('Salaire', 'Revenu mensuel principal et primes'),
 ('Loisirs', 'Sorties, cinéma, sport et divertissement');
 INSERT INTO transactions (amount, description, type, transaction_date, category_id) VALUES
--- Octobre 2026
 (6500.00, 'Salaire mensuel octobre', 'income', '2026-10-01', 5),
 (1800.00, 'Loyer appartement octobre', 'expense', '2026-10-03', 3),
 (420.00, 'Courses supermarché Marjane', 'expense', '2026-10-05', 1),
@@ -35,8 +34,6 @@ INSERT INTO transactions (amount, description, type, transaction_date, category_
 (190.00, 'Cinéma et dîner entre amis', 'expense', '2026-10-18', 6),
 (560.00, 'Achat provisions alimentaires', 'expense', '2026-10-22', 1),
 (95.00, 'Trajet taxi et bus', 'expense', '2026-10-27', 2),
-
--- Novembre 2026
 (6500.00, 'Salaire mensuel novembre', 'income', '2026-11-01', 5),
 (850.00, 'Prime projet freelance', 'income', '2026-11-02', 5),
 (1800.00, 'Loyer appartement novembre', 'expense', '2026-11-03', 3),
@@ -48,8 +45,6 @@ INSERT INTO transactions (amount, description, type, transaction_date, category_
 (520.00, 'Grand marché produits frais', 'expense', '2026-11-23', 1),
 (110.00, 'Déplacement interurbain', 'expense', '2026-11-26', 2),
 (210.00, 'Sortie café et jeu entre amis', 'expense', '2026-11-29', 6),
-
--- Décembre 2026
 (6800.00, 'Salaire mensuel décembre', 'income', '2026-12-01', 5),
 (1200.00, 'Bonus fin d année', 'income', '2026-12-02', 5),
 (1800.00, 'Loyer appartement décembre', 'expense', '2026-12-03', 3),
