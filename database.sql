@@ -16,7 +16,7 @@ CREATE TABLE transactions (
     transaction_date DATE NOT NULL,
     category_id INT NOT NULL,
     CONSTRAINT fk_transactions_category -- optionel si ne pas utliser constraint le champ prend un nom aleatoir
-        FOREIGN KEY (category_id) REFERENCES categories(id)  -- cle etranger il prend les valeur avec un autre table reference difini ou il prend la valeur 
+        FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE ON UPDATE CASCADE -- cle etranger il prend les valeur avec un autre table reference difini ou il prend la valeur 
 );
 INSERT INTO categories (name, description) VALUES
 ('Alimentation', 'Courses, repas et produits alimentaires'),
