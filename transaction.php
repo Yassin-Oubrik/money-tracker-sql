@@ -2,41 +2,96 @@
 <?php
 
 require_once "connexion.php";
+//acceder
+require_once "check_auth.php";
+
+
 
 $message = "";
 $erreur = "";
 
-$result = $conn->query("SELECT id, name FROM categories");
+$user_id = $_SESSION["user_id"];
+
+$sql = "SELECT id, name
+        FROM categories
+        WHERE user_id IS NULL OR user_id = ?
+        ORDER BY name ASC";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+
+$result = $stmt->get_result();
 $categories = $result->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
+
+if (!empty($_POST)){
     $montant = $_POST["montant"];
-    $description = $_POST["description"];
+    $description = trim($_POST["description"]);
     $date = $_POST["date"];
     $type = $_POST["type"];
-    $categorie = $_POST["categorie"];
-
+    $categorie = (int) $_POST["categorie"];
+     
     if ($montant <= 0 || empty($description) || empty($date)) {
 
         $erreur = "Veuillez remplir correctement les champs.";
 
+    } elseif (!in_array($type, ["income", "expense"])) {
+
+        $erreur = "Type de transaction invalide.";
+
     } else {
 
-        $sql = "INSERT INTO transactions
-        (amount, description, type, transaction_date, category_id)
-        VALUES (?, ?, ?, ?, ?)";
+        // Vérifier la catégorie
+        $sql = "SELECT id
+                FROM categories
+                WHERE id = ?
+                AND (user_id IS NULL OR user_id = ?)";
 
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("dsssi", $montant, $description, $type, $date, $categorie);
+        $stmt->bind_param("ii", $categorie, $user_id);
+        $stmt->execute();
 
-        if ($stmt->execute()) {
-            $message = "Transaction ajoutée avec succès !";
+        $result = $stmt->get_result();
+
+        if ($result->num_rows === 0) {
+
+            $erreur = "Catégorie invalide.";
+
         } else {
-            $erreur = "Erreur lors de l'ajout.";
+
+            $stmt->close();
+
+            // Ajouter la transaction
+            $sql = "INSERT INTO transactions
+                    (amount, description, type, transaction_date, category_id, user_id)
+                    VALUES (?, ?, ?, ?, ?, ?)";
+
+            $stmt = $conn->prepare($sql);
+
+            $stmt->bind_param(
+                "dsssii",
+                $montant,
+                $description,
+                $type,
+                $date,
+                $categorie,
+                $user_id
+            );
+
+            if ($stmt->execute()) {
+                $message = "Transaction ajoutée avec succès !";
+            } else {
+                $erreur = "Erreur lors de l'ajout.";
+            }
+
+            $stmt->close();
         }
     }
 }
+
 
 ?>
 
@@ -57,19 +112,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <!-- HEADER -->
 
-    <header class="haut">
+<header class="haut">
 
-        <nav class="navbar">
+    <nav class="navbar">
 
-            <h2>Fin<span>Track</span></h2>
+        <h2>Fin<span>Track</span></h2>
 
-            <ul>
-                <li><a href="transaction.php">Accueil</a></li>
-                <li><a href="transactions.php">Transactions</a></li>
-          </ul>
+        <ul>
+            <li>
+                <a href="transaction.php">Accueil</a>
+            </li>
 
-        </nav>
+            <li>
+                <a href="transactions.php" class="active">
+                    Transactions
+                </a>
+            </li>
 
+            <li>
+                <a href="incomes/index.php">Revenus</a>
+            </li>
+
+            <li>
+                <a href="expenses/index.php">Dépenses</a>
+            </li>
+
+            <li>
+                <a href="categories/index.php">Catégories</a>
+            </li>
+
+            <li>
+                <a href="logout.php" class="logout-btn">
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
+
+    </nav>
         <h1>Gérez votre argent <span>intelligemment</span></h1>
 
         <p>
@@ -77,7 +156,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             et gardez le contrôle de votre budget.
         </p>
 
-    </header>
+</header>
+
+
+ 
 
 
     <!-- FORMULAIRE -->
@@ -111,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <?php if (!empty($message)): ?>
 
                     <p style="color: green;">
-                        <?= htmlspecialchars($message) ?>
+                        <?= $message ?>
                     </p>
 
                 <?php endif; ?>
@@ -122,7 +204,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <?php if (!empty($erreur)): ?>
 
                     <p style="color: red;">
-                        <?= htmlspecialchars($erreur) ?>
+                        <?= $erreur ?>
                     </p>
 
                 <?php endif; ?>
@@ -201,7 +283,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <?php foreach ($categories as $cat): ?>
 
                             <option value="<?= $cat['id'] ?>">
-                                <?= htmlspecialchars($cat['name']) ?>
+                                <?= $cat['name'] ?>
                             </option>
 
                         <?php endforeach; ?>

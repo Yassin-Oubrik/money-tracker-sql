@@ -58,3 +58,25 @@ INSERT INTO transactions (amount, description, type, transaction_date, category_
 (85.00, 'Achat livre et loisirs', 'expense', '2026-12-11', 6),
 (590.00, 'Courses alimentaires fin de semaine', 'expense', '2026-12-12', 1),
 (400.00, 'Remboursement partiel ami', 'income', '2026-12-12', 5);
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    pwd VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE transactions
+ADD user_id INT;
+
+ALTER TABLE transactions
+ADD CONSTRAINT fk_transactions_users
+FOREIGN KEY (user_id) REFERENCES users(id);
+
+ALTER TABLE categories
+ADD user_id INT;
+
+ALTER TABLE categories
+ADD CONSTRAINT fk_categories_users
+FOREIGN KEY (user_id) REFERENCES users(id);
