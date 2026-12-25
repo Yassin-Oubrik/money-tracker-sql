@@ -64,32 +64,65 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<h1>Ajouter une catégorie</h1>
+    <title>Ajouter une catégorie</title>
 
-<?php if ($erreur !== ""): ?>
-    <p style="color:red;">
-        <?= htmlspecialchars($erreur) ?>
-    </p>
-<?php endif; ?>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<form method="POST">
+<body>
 
-    <label>Nom de la catégorie :</label>
+    <div class="income-edit-page">
 
-    <input
-        type="text"
-        name="name"
-        maxlength="100"
-        required
-    >
+        <div class="income-edit-card">
 
-    <br><br>
+            <div class="income-edit-header">
+                <h1>Ajouter une catégorie</h1>
+                <p>Créez une nouvelle catégorie personnelle.</p>
+            </div>
 
-    <button type="submit">Ajouter</button>
+            <?php if ($erreur !== ""): ?>
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
+            <?php endif; ?>
 
-</form>
+            <form method="POST">
 
-<br>
+                <div class="income-edit-field">
 
-<a href="index.php">Retour aux catégories</a>
+                    <label for="name">Nom de la catégorie</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        maxlength="100"
+                        placeholder="Ex : Shopping"
+                        value="<?= htmlspecialchars($_POST["name"] ?? "") ?>"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="category-create-submit">
+                    Ajouter la catégorie
+                </button>
+
+            </form>
+
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux catégories
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html> 

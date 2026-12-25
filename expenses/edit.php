@@ -133,64 +133,106 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-?>
+?><!DOCTYPE html>
+<html lang="fr">
 
-<h1>Modifier une dépense</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier une dépense</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<?php if ($erreur !== ""): ?>
-    <p style="color:red;">
-        <?= htmlspecialchars($erreur) ?>
-    </p>
-<?php endif; ?>
+<body>
 
-<form method="POST">
+    <div class="income-edit-page">
 
-    <label>Montant :</label>
-    <input type="number" name="amount"
-           step="0.01" min="0.01"
-           value="<?= htmlspecialchars($expense["amount"]) ?>"
-           required>
+        <div class="income-edit-card">
 
-    <br><br>
+            <div class="income-edit-header">
+                <h1>Modifier une dépense</h1>
+                <p>Modifiez les informations de votre dépense.</p>
+            </div>
 
-    <label>Description :</label>
-    <input type="text" name="description"
-           maxlength="200"
-           value="<?= htmlspecialchars($expense["description"]) ?>"
-           required>
+            <?php if ($erreur !== ""): ?>
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
+            <?php endif; ?>
 
-    <br><br>
+            <form method="POST">
 
-    <label>Date :</label>
-    <input type="date" name="date"
-           value="<?= htmlspecialchars($expense["transaction_date"]) ?>"
-           required>
+                <div class="income-edit-field">
+                    <label for="amount">Montant (DH)</label>
 
-    <br><br>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="0.01"
+                        value="<?= htmlspecialchars($expense["amount"]) ?>"
+                        required
+                    >
+                </div>
 
-    <label>Catégorie :</label>
+                <div class="income-edit-field">
+                    <label for="description">Description</label>
 
-    <select name="category_id" required>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxlength="200"
+                        value="<?= htmlspecialchars($expense["description"]) ?>"
+                        required
+                    >
+                </div>
 
-        <?php foreach ($categories as $category): ?>
+                <div class="income-edit-field">
+                    <label for="date">Date</label>
 
-            <option value="<?= $category["id"] ?>"
-                <?= $category["id"] == $expense["category_id"] ? "selected" : "" ?>>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="<?= htmlspecialchars($expense["transaction_date"]) ?>"
+                        required
+                    >
+                </div>
 
-                <?= htmlspecialchars($category["name"]) ?>
+                <div class="income-edit-field">
+                    <label for="category_id">Catégorie</label>
 
-            </option>
+                    <select name="category_id" id="category_id" required>
 
-        <?php endforeach; ?>
+                        <?php foreach ($categories as $category): ?>
 
-    </select>
+                            <option
+                                value="<?= $category["id"] ?>"
+                                <?= $category["id"] == $expense["category_id"] ? "selected" : "" ?>
+                            >
+                                <?= htmlspecialchars($category["name"]) ?>
+                            </option>
 
-    <br><br>
+                        <?php endforeach; ?>
 
-    <button type="submit">Modifier</button>
+                    </select>
+                </div>
 
-</form>
+                <button type="submit" class="expense-edit-submit">
+                    Enregistrer les modifications
+                </button>
 
-<br>
+            </form>
 
-<a href="index.php">Retour aux dépenses</a>
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux dépenses
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

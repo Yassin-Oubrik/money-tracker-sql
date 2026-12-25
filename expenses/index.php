@@ -24,45 +24,153 @@ $expenses = $result->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
 ?>
+<!DOCTYPE html>
+<html lang="fr">
 
-<h1>Mes dépenses</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes dépenses</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<a href="create.php">Ajouter une dépense</a>
+<body>
+<header class="haut">
 
-<table border="1">
-    <tr>
-        <th>Montant</th>
-        <th>Description</th>
-        <th>Date</th>
-        <th>Catégorie</th>
-        <th>Actions</th>
-    </tr>
+    <nav class="navbar">
 
-    <?php foreach ($expenses as $expense): ?>
+        <h2>Fin<span>Track</span></h2>
 
-        <tr>
-            <td><?= htmlspecialchars($expense["amount"]) ?></td>
+        <ul>
+            <li>
+                <a href="../transaction.php">Accueil</a>
+            </li>
 
-            <td><?= htmlspecialchars($expense["description"]) ?></td>
+            <li>
+                <a href="../transactions.php">Transactions</a>
+            </li>
 
-            <td><?= htmlspecialchars($expense["transaction_date"]) ?></td>
+            <li>
+                <a href="../incomes/index.php" class="active">Revenus</a>
+            </li>
 
-            <td><?= htmlspecialchars($expense["category_name"]) ?></td>
+            <li>
+                <a href="../expenses/index.php">Dépenses</a>
+            </li>
 
-            <td>
-                <a href="edit.php?id=<?= $expense["id"] ?>">Modifier</a>
+            <li>
+                <a href="../categories/index.php">Catégories</a>
+            </li>
 
-                <form action="delete.php" method="POST"
-                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');">
+            <li>
+                <a href="../logout.php" class="logout-btn">
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
 
-                    <input type="hidden" name="id"
-                           value="<?= $expense["id"] ?>">
+    </nav>
 
-                    <button type="submit">Supprimer</button>
-                </form>
-            </td>
-        </tr>
+    <h1>Mes <span>depense</span></h1>
 
-    <?php endforeach; ?>
+    <p>Consultez vos depense.</p>
 
-</table>
+</header>
+    <div class="expense-container">
+
+        <h1>Mes dépenses</h1>
+
+        <a href="create.php" class="expense-add">
+            + Ajouter une dépense
+        </a>
+
+        <?php if (count($expenses) > 0): ?>
+
+            <table class="expense-table">
+
+                <thead>
+                    <tr>
+                        <th>Montant</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Catégorie</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <?php foreach ($expenses as $expense): ?>
+
+                        <tr>
+
+                            <td>
+                                <?= htmlspecialchars($expense["amount"]) ?> DH
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($expense["description"]) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($expense["transaction_date"]) ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($expense["category_name"]) ?>
+                            </td>
+
+                            <td>
+                                <div class="expense-actions">
+
+                                    <a
+                                        href="edit.php?id=<?= $expense["id"] ?>"
+                                        class="expense-edit"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    <form
+                                        action="delete.php"
+                                        method="POST"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="id"
+                                            value="<?= $expense["id"] ?>"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="expense-delete"
+                                        >
+                                            Supprimer
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        <?php else: ?>
+
+            <p class="expense-empty">
+                Aucune dépense trouvée.
+            </p>
+
+        <?php endif; ?>
+
+    </div>
+
+</body>
+</html>

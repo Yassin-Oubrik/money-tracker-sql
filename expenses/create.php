@@ -98,55 +98,104 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-?>
+?><!DOCTYPE html>
+<html lang="fr">
 
-<h1>Ajouter une dépense</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une dépense</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<?php if ($erreur !== ""): ?>
-    <p style="color:red;">
-        <?= htmlspecialchars($erreur) ?>
-    </p>
-<?php endif; ?>
+<body>
 
-<form method="POST">
+    <div class="income-edit-page">
 
-    <label>Montant :</label>
-    <input type="number" name="amount" step="0.01" min="0.01" required>
+        <div class="income-edit-card">
 
-    <br><br>
+            <div class="income-edit-header">
+                <h1>Ajouter une dépense</h1>
+                <p>Remplissez les informations pour enregistrer une nouvelle dépense.</p>
+            </div>
 
-    <label>Description :</label>
-    <input type="text" name="description" maxlength="200" required>
+            <?php if ($erreur !== ""): ?>
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
+            <?php endif; ?>
 
-    <br><br>
+            <form method="POST">
 
-    <label>Date :</label>
-    <input type="date" name="date" required>
+                <div class="income-edit-field">
+                    <label for="amount">Montant (DH)</label>
 
-    <br><br>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="0.01"
+                        placeholder="Ex : 150"
+                        required
+                    >
+                </div>
 
-    <label>Catégorie :</label>
+                <div class="income-edit-field">
+                    <label for="description">Description</label>
 
-    <select name="category_id" required>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxlength="200"
+                        placeholder="Ex : Achat alimentaire"
+                        required
+                    >
+                </div>
 
-        <option value="">Choisir une catégorie</option>
+                <div class="income-edit-field">
+                    <label for="date">Date</label>
 
-        <?php foreach ($categories as $category): ?>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
 
-            <option value="<?= $category["id"] ?>">
-                <?= htmlspecialchars($category["name"]) ?>
-            </option>
+                <div class="income-edit-field">
+                    <label for="category_id">Catégorie</label>
 
-        <?php endforeach; ?>
+                    <select name="category_id" id="category_id" required>
 
-    </select>
+                        <option value="">Choisir une catégorie</option>
 
-    <br><br>
+                        <?php foreach ($categories as $category): ?>
 
-    <button type="submit">Ajouter</button>
+                            <option value="<?= $category["id"] ?>">
+                                <?= htmlspecialchars($category["name"]) ?>
+                            </option>
 
-</form>
+                        <?php endforeach; ?>
 
-<br>
+                    </select>
+                </div>
 
-<a href="index.php">Retour aux dépenses</a>
+                <button type="submit" class="expense-create-submit">
+                    + Ajouter la dépense
+                </button>
+
+            </form>
+
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux dépenses
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

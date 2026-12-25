@@ -99,35 +99,68 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 ?>
+<!DOCTYPE html>
+<html lang="fr">
 
-<h1>Modifier une catégorie</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier une catégorie</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<?php if ($erreur !== ""): ?>
+<body>
 
-    <p style="color:red;">
-        <?= htmlspecialchars($erreur) ?>
-    </p>
+    <div class="income-edit-page">
 
-<?php endif; ?>
+        <div class="income-edit-card">
 
-<form method="POST">
+            <div class="income-edit-header">
+                <h1>Modifier une catégorie</h1>
+                <p>Modifiez le nom de votre catégorie personnelle.</p>
+            </div>
 
-    <label>Nom de la catégorie :</label>
+            <?php if ($erreur !== ""): ?>
 
-    <input
-        type="text"
-        name="name"
-        maxlength="100"
-        value="<?= htmlspecialchars($category["name"]) ?>"
-        required
-    >
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
 
-    <br><br>
+            <?php endif; ?>
 
-    <button type="submit">Modifier</button>
+            <form method="POST">
 
-</form>
+                <div class="income-edit-field">
 
-<br>
+                    <label for="name">
+                        Nom de la catégorie
+                    </label>
 
-<a href="index.php">Retour aux catégories</a>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        maxlength="100"
+                        value="<?= htmlspecialchars($category["name"]) ?>"
+                        placeholder="Ex : Shopping"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="category-edit-submit">
+                    Enregistrer les modifications
+                </button>
+
+            </form>
+
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux catégories
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

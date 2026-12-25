@@ -19,66 +19,165 @@ $result = $stmt->get_result();
 $categories = $result->fetch_all(MYSQLI_ASSOC);
 
 $stmt->close();
-
 ?>
+<!DOCTYPE html>
+<html lang="fr">
 
-<h1>Mes catégories</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes catégories</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
 
-<a href="create.php">Ajouter une catégorie</a>
+<body>
+  <header class="haut">
 
-<table border="1">
+    <nav class="navbar">
 
-    <tr>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Type</th>
-        <th>Actions</th>
-    </tr>
+        <h2>Fin<span>Track</span></h2>
 
-    <?php foreach ($categories as $category): ?>
+        <ul>
+            <li>
+                <a href="../transaction.php">Accueil</a>
+            </li>
 
-        <tr>
+            <li>
+                <a href="../transactions.php">Transactions</a>
+            </li>
 
-            <td><?= $category["id"] ?></td>
+            <li>
+                <a href="../incomes/index.php" class="active">Revenus</a>
+            </li>
 
-            <td>
-                <?= htmlspecialchars($category["name"]) ?>
-            </td>
+            <li>
+                <a href="../expenses/index.php">Dépenses</a>
+            </li>
 
-            <td>
-                <?= $category["user_id"] === null
-                    ? "Globale"
-                    : "Personnelle" ?>
-            </td>
+            <li>
+                <a href="../categories/index.php">Catégories</a>
+            </li>
 
-            <td>
+            <li>
+                <a href="../logout.php" class="logout-btn">
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
 
-                <?php if ($category["user_id"] !== null): ?>
+    </nav>
 
-                    <a href="edit.php?id=<?= $category["id"] ?>">
-                        Modifier
-                    </a>
+    <h1>Mes <span>categoeies</span></h1>
 
-               <form action="delete.php" method="POST"
-                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
+    <p>Consultez vos categories.</p>
 
-               <input type="hidden" name="id"
-                 value="<?= $category["id"] ?>">
+</header>
+    <div class="category-container">
 
-                <button type="submit">Supprimer</button>
+        <h1>Mes catégories</h1>
 
-               </form>
+        <a href="create.php" class="category-add">
+            + Ajouter une catégorie
+        </a>
 
-                <?php else: ?>
+        <table class="category-table">
 
-                    Catégorie commune
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-                <?php endif; ?>
+            <tbody>
 
-            </td>
+                <?php foreach ($categories as $category): ?>
 
-        </tr>
+                    <tr>
 
-    <?php endforeach; ?>
+                        <td>
+                            <?= $category["id"] ?>
+                        </td>
 
-</table>
+                        <td>
+                            <?= htmlspecialchars($category["name"]) ?>
+                        </td>
+
+                        <td>
+
+                            <?php if ($category["user_id"] === null): ?>
+
+                                <span class="category-type category-global">
+                                    Globale
+                                </span>
+
+                            <?php else: ?>
+
+                                <span class="category-type category-personal">
+                                    Personnelle
+                                </span>
+
+                            <?php endif; ?>
+
+                        </td>
+
+                        <td>
+
+                            <?php if ($category["user_id"] !== null): ?>
+
+                                <div class="category-actions">
+
+                                    <a
+                                        href="edit.php?id=<?= $category["id"] ?>"
+                                        class="category-edit"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    <form
+                                        action="delete.php"
+                                        method="POST"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="id"
+                                            value="<?= $category["id"] ?>"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="category-delete"
+                                        >
+                                            Supprimer
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            <?php else: ?>
+
+                                <span class="category-common">
+                                    Catégorie commune
+                                </span>
+
+                            <?php endif; ?>
+
+                        </td>
+
+                    </tr>
+
+                <?php endforeach; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

@@ -40,61 +40,141 @@ $stmt->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes revenus</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<body>
 
-    <h1>Mes revenus</h1>
+<header class="haut">
 
-    <a href="create.php">Ajouter un revenu</a>
+    <nav class="navbar">
 
-    <?php if (count($incomes) > 0): ?>
+        <h2>Fin<span>Track</span></h2>
 
-        <table border="1" cellpadding="10">
-            <thead>
-                <tr>
-                    <th>Montant</th>
-                    <th>Description</th>
-                    <th>Date</th>
-                    <th>Catégorie</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+        <ul>
+            <li>
+                <a href="../transaction.php">Accueil</a>
+            </li>
 
-            <tbody>
+            <li>
+                <a href="../transactions.php">Transactions</a>
+            </li>
 
-                <?php foreach ($incomes as $income): ?>
+            <li>
+                <a href="index.php" class="active">Revenus</a>
+            </li>
 
+            <li>
+                <a href="../expenses/index.php">Dépenses</a>
+            </li>
+
+            <li>
+                <a href="../categories/index.php">Catégories</a>
+            </li>
+
+            <li>
+                <a href="../logout.php" class="logout-btn">
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <h1>Mes <span>revenus</span></h1>
+
+    <p>Consultez vos revenus.</p>
+
+</header>
+
+
+    <div class="income-container">
+
+        <h1>Mes revenus</h1>
+
+        <a href="create.php" class="income-add">
+            + Ajouter un revenu
+        </a>
+
+        <?php if (count($incomes) > 0): ?>
+
+            <table class="income-table">
+
+                <thead>
                     <tr>
-                        <td><?= htmlspecialchars($income["amount"]) ?></td>
-
-                        <td><?= htmlspecialchars($income["description"]) ?></td>
-
-                        <td><?= htmlspecialchars($income["transaction_date"]) ?></td>
-
-                        <td><?= htmlspecialchars($income["category_name"]) ?></td>
-
-                        <td>
-                            <a href="edit.php?id=<?= $income["id"] ?>">Modifier</a>
-
-                           <form action="delete.php" method="POST"
-                                onsubmit="return confirm('Voulez-vous vraiment supprimer ce revenu ?');">
-                               <input type="hidden" name="id" value="<?= $income["id"] ?>">
-                                <button type="submit">Supprimer</button>
-
-                           </form>
-                        </td>
+                        <th>Montant</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Catégorie</th>
+                        <th>Actions</th>
                     </tr>
+                </thead>
 
-                <?php endforeach; ?>
+                <tbody>
 
-            </tbody>
-        </table>
+                    <?php foreach ($incomes as $income): ?>
 
-    <?php else: ?>
+                        <tr>
+                            <td>
+                                <?= htmlspecialchars($income["amount"]) ?> DH
+                            </td>
 
-        <p>Aucun revenu trouvé.</p>
+                            <td>
+                                <?= htmlspecialchars($income["description"]) ?>
+                            </td>
 
-    <?php endif; ?>
+                            <td>
+                                <?= htmlspecialchars($income["transaction_date"]) ?>
+                            </td>
 
+                            <td>
+                                <?= htmlspecialchars($income["category_name"]) ?>
+                            </td>
+
+                            <td>
+                                <div class="income-actions">
+
+                                    <a
+                                        href="edit.php?id=<?= $income["id"] ?>"
+                                        class="income-edit"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    <form
+                                        action="delete.php"
+                                        method="POST"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer ce revenu ?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="id"
+                                            value="<?= $income["id"] ?>"
+                                        >
+
+                                        <button type="submit" class="income-delete">
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        <?php else: ?>
+
+            <p class="income-empty">Aucun revenu trouvé.</p>
+
+        <?php endif; ?>
+
+    </div>
+
+</body>
 </body>
 </html>

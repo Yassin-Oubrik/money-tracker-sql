@@ -83,136 +83,201 @@ $last_transactions = $result->fetch_all(MYSQLI_ASSOC);
 
 $stmt->close();
 
-?>
-
-<!DOCTYPE html>
+?><!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard - Money Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - FinTrack</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <h1>Dashboard</h1>
+    <main class="dashboard">
 
-    <h2>Résumé financier</h2>
+        <!-- HEADER -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Bienvenue sur votre espace financier.</p>
+            </div>
+        </div>
 
-    <div>
-        <h3>Total des revenus</h3>
-        <p><?= number_format($total_income, 2) ?> DH</p>
-    </div>
+        <!-- RÉSUMÉ FINANCIER -->
+        <h2 class="dashboard-section-title">Résumé financier</h2>
 
-    <div>
-        <h3>Total des dépenses</h3>
-        <p><?= number_format($total_expense, 2) ?> DH</p>
-    </div>
+        <div class="dashboard-cards">
 
-    <div>
-        <h3>Solde actuel</h3>
-        <p><?= number_format($balance, 2) ?> DH</p>
-    </div>
-    <h2>Dernières transactions</h2>
+            <div class="dashboard-card dashboard-income">
+                <h3>Total des revenus</h3>
+                <p>
+                    <?= number_format($total_income, 2) ?> DH
+                </p>
+            </div>
 
-<?php if (count($last_transactions) > 0): ?>
+            <div class="dashboard-card dashboard-expense">
+                <h3>Total des dépenses</h3>
+                <p>
+                    <?= number_format($total_expense, 2) ?> DH
+                </p>
+            </div>
 
-    <table border="1">
+            <div class="dashboard-card dashboard-balance">
+                <h3>Solde actuel</h3>
+                <p>
+                    <?= number_format($balance, 2) ?> DH
+                </p>
+            </div>
 
-        <tr>
-            <th>Description</th>
-            <th>Montant</th>
-            <th>Type</th>
-            <th>Catégorie</th>
-            <th>Date</th>
-        </tr>
+        </div>
 
-        <?php foreach ($last_transactions as $transaction): ?>
+        <!-- DERNIÈRES TRANSACTIONS -->
+        <h2 class="dashboard-section-title">Dernières transactions</h2>
 
-            <tr>
+        <div class="dashboard-table-container">
 
-                <td>
-                    <?= htmlspecialchars($transaction["description"]) ?>
-                </td>
+            <?php if (count($last_transactions) > 0): ?>
 
-                <td>
-                    <?= number_format($transaction["amount"], 2) ?> DH
-                </td>
+                <table class="dashboard-table">
 
-                <td>
-                    <?= $transaction["type"] === "income"
-                        ? "Revenu"
-                        : "Dépense" ?>
-                </td>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Montant</th>
+                            <th>Type</th>
+                            <th>Catégorie</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
 
-                <td>
-                    <?= htmlspecialchars($transaction["category_name"]) ?>
-                </td>
+                    <tbody>
 
-                <td>
-                    <?= htmlspecialchars($transaction["transaction_date"]) ?>
-                </td>
+                        <?php foreach ($last_transactions as $transaction): ?>
 
-            </tr>
+                            <tr>
 
-        <?php endforeach; ?>
+                                <td>
+                                    <?= htmlspecialchars($transaction["description"]) ?>
+                                </td>
 
-    </table>
+                                <td>
+                                    <?= number_format($transaction["amount"], 2) ?> DH
+                                </td>
 
-<?php else: ?>
+                                <td>
+                                    <?php if ($transaction["type"] === "income"): ?>
+                                        <span class="dashboard-type dashboard-type-income">
+                                            Revenu
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="dashboard-type dashboard-type-expense">
+                                            Dépense
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
 
-    <p>Aucune transaction enregistrée.</p>
+                                <td>
+                                    <?= htmlspecialchars($transaction["category_name"]) ?>
+                                </td>
 
-<?php endif; ?>
+                                <td>
+                                    <?= htmlspecialchars($transaction["transaction_date"]) ?>
+                                </td>
 
-    <hr>
+                            </tr>
 
-    <h2>Navigation</h2>
-    <h2>Dépenses par catégorie</h2>
+                        <?php endforeach; ?>
 
-<?php if (count($expenses_by_category) > 0): ?>
+                    </tbody>
 
-    <table border="1">
+                </table>
 
-        <tr>
-            <th>Catégorie</th>
-            <th>Total dépensé</th>
-        </tr>
+            <?php else: ?>
 
-        <?php foreach ($expenses_by_category as $item): ?>
+                <p class="dashboard-empty">
+                    Aucune transaction enregistrée.
+                </p>
 
-            <tr>
+            <?php endif; ?>
 
-                <td>
-                    <?= htmlspecialchars($item["name"]) ?>
-                </td>
+        </div>
 
-                <td>
-                    <?= number_format($item["total"], 2) ?> DH
-                </td>
+        <!-- DÉPENSES PAR CATÉGORIE -->
+        <h2 class="dashboard-section-title">Dépenses par catégorie</h2>
 
-            </tr>
+        <div class="dashboard-table-container">
 
-        <?php endforeach; ?>
+            <?php if (count($expenses_by_category) > 0): ?>
 
-    </table>
+                <table class="dashboard-table">
 
-<?php else: ?>
+                    <thead>
+                        <tr>
+                            <th>Catégorie</th>
+                            <th>Total dépensé</th>
+                        </tr>
+                    </thead>
 
-    <p>Aucune dépense enregistrée.</p>
+                    <tbody>
 
-<?php endif; ?>
+                        <?php foreach ($expenses_by_category as $item): ?>
 
-    <a href="incomes/index.php">Mes revenus</a>
-    <br><br>
+                            <tr>
 
-    <a href="expenses/index.php">Mes dépenses</a>
-    <br><br>
+                                <td>
+                                    <?= htmlspecialchars($item["name"]) ?>
+                                </td>
 
-    <a href="categories/index.php">Mes catégories</a>
-    <br><br>
+                                <td>
+                                    <?= number_format($item["total"], 2) ?> DH
+                                </td>
 
-    <a href="logout.php">Déconnexion</a>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    </tbody>
+
+                </table>
+
+            <?php else: ?>
+
+                <p class="dashboard-empty">
+                    Aucune dépense enregistrée.
+                </p>
+
+            <?php endif; ?>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <h2 class="dashboard-section-title">Navigation</h2>
+
+        <div class="dashboard-navigation">
+
+            <a href="incomes/index.php">
+                Mes revenus
+            </a>
+
+            <a href="expenses/index.php">
+                Mes dépenses
+            </a>
+
+            <a href="categories/index.php">
+                Mes catégories
+            </a>
+
+            <a href="logout.php">
+                Déconnexion
+            </a>
+
+        </div>
+
+    </main>
 
 </body>
 </html>

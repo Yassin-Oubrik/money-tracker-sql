@@ -112,22 +112,43 @@ if (!empty($_POST)){
 
     <!-- HEADER -->
 
-    <header class="haut">
+<header class="haut">
 
-        <nav class="navbar">
+    <nav class="navbar">
 
-            <h2>Fin<span>Track</span></h2>
+        <h2>Fin<span>Track</span></h2>
 
-            <ul>
-                <li><a href="transaction.php">Accueil</a></li>
-                <li><a href="transactions.php">Transactions</a></li>
-                <li><a href="logout.php" class="logout-btn">Déconnexion</a></li>
+        <ul>
+            <li>
+                <a href="transaction.php">Accueil</a>
+            </li>
 
-          </ul>
-          
+            <li>
+                <a href="transactions.php" class="active">
+                    Transactions
+                </a>
+            </li>
 
-        </nav>
+            <li>
+                <a href="incomes/index.php">Revenus</a>
+            </li>
 
+            <li>
+                <a href="expenses/index.php">Dépenses</a>
+            </li>
+
+            <li>
+                <a href="categories/index.php">Catégories</a>
+            </li>
+
+            <li>
+                <a href="logout.php" class="logout-btn">
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
+
+    </nav>
         <h1>Gérez votre argent <span>intelligemment</span></h1>
 
         <p>
@@ -135,7 +156,10 @@ if (!empty($_POST)){
             et gardez le contrôle de votre budget.
         </p>
 
-    </header>
+</header>
+
+
+ 
 
 
     <!-- FORMULAIRE -->

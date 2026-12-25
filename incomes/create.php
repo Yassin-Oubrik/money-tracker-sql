@@ -106,60 +106,99 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajouter un revenu</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
+<body>
 
-    <h1>Ajouter un revenu</h1>
+    <div class="income-edit-page">
 
-    <?php if ($erreur !== ""): ?>
-        <p style="color:red;">
-            <?= htmlspecialchars($erreur) ?>
-        </p>
-    <?php endif; ?>
+        <div class="income-edit-card">
 
-    <form method="POST">
+            <div class="income-edit-header">
+                <h1>Ajouter un revenu</h1>
+                <p>Remplissez les informations pour ajouter un nouveau revenu.</p>
+            </div>
 
-        <label>Montant :</label>
-        <input type="number" name="amount" step="0.01" min="0.01" required>
+            <?php if ($erreur !== ""): ?>
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
+            <?php endif; ?>
 
-        <br><br>
+            <form method="POST">
 
-        <label>Description :</label>
-        <input type="text" name="description" maxlength="200" required>
+                <div class="income-edit-field">
+                    <label for="amount">Montant (DH)</label>
 
-        <br><br>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="0.01"
+                        placeholder="Ex : 2500"
+                        required
+                    >
+                </div>
 
-        <label>Date :</label>
-        <input type="date" name="date" required>
+                <div class="income-edit-field">
+                    <label for="description">Description</label>
 
-        <br><br>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxlength="200"
+                        placeholder="Ex : Salaire mensuel"
+                        required
+                    >
+                </div>
 
-        <label>Catégorie :</label>
+                <div class="income-edit-field">
+                    <label for="date">Date</label>
 
-        <select name="category_id" required>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
 
-            <option value="">Choisir une catégorie</option>
+                <div class="income-edit-field">
+                    <label for="category_id">Catégorie</label>
 
-            <?php foreach ($categories as $category): ?>
+                    <select name="category_id" id="category_id" required>
 
-                <option value="<?= $category["id"] ?>">
-                    <?= htmlspecialchars($category["name"]) ?>
-                </option>
+                        <option value="">Choisir une catégorie</option>
 
-            <?php endforeach; ?>
+                        <?php foreach ($categories as $category): ?>
 
-        </select>
+                            <option value="<?= $category["id"] ?>">
+                                <?= htmlspecialchars($category["name"]) ?>
+                            </option>
 
-        <br><br>
+                        <?php endforeach; ?>
 
-        <button type="submit">Ajouter le revenu</button>
+                    </select>
+                </div>
 
-    </form>
+                <button type="submit" class="income-create-submit">
+                    + Ajouter le revenu
+                </button>
 
-    <br>
+            </form>
 
-    <a href="index.php">Retour aux revenus</a>
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux revenus
+            </a>
 
+        </div>
+
+    </div>
+
+</body>
 </body>
 </html>

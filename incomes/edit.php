@@ -138,82 +138,100 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modifier un revenu</title>
+    <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body><body>
 
-    <h1>Modifier un revenu</h1>
+    <div class="income-edit-page">
 
-    <?php if ($erreur !== ""): ?>
-        <p style="color:red;">
-            <?= htmlspecialchars($erreur) ?>
-        </p>
-    <?php endif; ?>
+        <div class="income-edit-card">
 
-    <form method="POST">
+            <div class="income-edit-header">
+                <h1>Modifier un revenu</h1>
+                <p>Modifiez les informations de votre revenu.</p>
+            </div>
 
-        <label>Montant :</label>
+            <?php if ($erreur !== ""): ?>
+                <div class="income-edit-error">
+                    <?= htmlspecialchars($erreur) ?>
+                </div>
+            <?php endif; ?>
 
-        <input
-            type="number"
-            name="amount"
-            step="0.01"
-            min="0.01"
-            value="<?= htmlspecialchars($income["amount"]) ?>"
-            required
-        >
+            <form method="POST">
 
-        <br><br>
+                <div class="income-edit-field">
+                    <label for="amount">Montant (DH)</label>
 
-        <label>Description :</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="0.01"
+                        value="<?= htmlspecialchars($income["amount"]) ?>"
+                        required
+                    >
+                </div>
 
-        <input
-            type="text"
-            name="description"
-            maxlength="200"
-            value="<?= htmlspecialchars($income["description"]) ?>"
-            required
-        >
+                <div class="income-edit-field">
+                    <label for="description">Description</label>
 
-        <br><br>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxlength="200"
+                        value="<?= htmlspecialchars($income["description"]) ?>"
+                        required
+                    >
+                </div>
 
-        <label>Date :</label>
+                <div class="income-edit-field">
+                    <label for="date">Date</label>
 
-        <input
-            type="date"
-            name="date"
-            value="<?= htmlspecialchars($income["transaction_date"]) ?>"
-            required
-        >
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="<?= htmlspecialchars($income["transaction_date"]) ?>"
+                        required
+                    >
+                </div>
 
-        <br><br>
+                <div class="income-edit-field">
+                    <label for="category_id">Catégorie</label>
 
-        <label>Catégorie :</label>
+                    <select name="category_id" id="category_id" required>
 
-        <select name="category_id" required>
+                        <?php foreach ($categories as $category): ?>
 
-            <?php foreach ($categories as $category): ?>
+                            <option
+                                value="<?= $category["id"] ?>"
+                                <?= $category["id"] == $income["category_id"] ? "selected" : "" ?>
+                            >
+                                <?= htmlspecialchars($category["name"]) ?>
+                            </option>
 
-                <option
-                    value="<?= $category["id"] ?>"
-                    <?= $category["id"] == $income["category_id"] ? "selected" : "" ?>
-                >
-                    <?= htmlspecialchars($category["name"]) ?>
-                </option>
+                        <?php endforeach; ?>
 
-            <?php endforeach; ?>
+                    </select>
+                </div>
 
-        </select>
+                <button type="submit" class="income-edit-submit">
+                    Enregistrer les modifications
+                </button>
 
-        <br><br>
+            </form>
 
-        <button type="submit">Enregistrer les modifications</button>
+            <a href="index.php" class="income-edit-back">
+                ← Retour aux revenus
+            </a>
 
-    </form>
+        </div>
 
-    <br>
+    </div>
 
-    <a href="index.php">Retour aux revenus</a>
-
+</body>
 </body>
 </html>
