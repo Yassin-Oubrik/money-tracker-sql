@@ -1,7 +1,7 @@
 
-/* =========================
+/* ========================================
    GENERAL
-========================= */
+======================================== */
 
 * {
     margin: 0;
@@ -11,20 +11,21 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #172b4d;
+    background: #f0faff;
+    color: #24404d;
+    min-height: 100vh;
 }
 
 
-/* =========================
+/* ========================================
    HEADER
-========================= */
+======================================== */
 
 .haut {
-    height: 330px;
-    background: #102b3f;
+    min-height: 280px;
+    background: linear-gradient(135deg, #087ca7, #25b9e5);
     color: white;
-    padding: 25px 8%;
+    padding: 25px 8% 45px;
 }
 
 .navbar {
@@ -35,10 +36,11 @@ body {
 
 .navbar h2 {
     font-size: 27px;
+    color: white;
 }
 
 .navbar h2 span {
-    color: #35c69a;
+    color: #b8f0ff;
 }
 
 .navbar ul {
@@ -50,11 +52,12 @@ body {
 .navbar a {
     text-decoration: none;
     color: white;
+    font-size: 15px;
     transition: 0.3s;
 }
 
 .navbar a:hover {
-    color: #35c69a;
+    color: #b8f0ff;
 }
 
 .haut h1 {
@@ -64,37 +67,35 @@ body {
 }
 
 .haut h1 span {
-    color: #35c69a;
+    color: #b8f0ff;
 }
 
 .haut > p {
     text-align: center;
     margin-top: 15px;
-    color: #c4d2dc;
+    color: #e3f8ff;
     line-height: 1.6;
 }
 
 
-/* =========================
-   SECTION FORMULAIRE
-========================= */
+/* ========================================
+   PAGE AJOUT TRANSACTION
+======================================== */
 
 .bas {
     padding: 0 5% 70px;
 }
 
-
-/* Parent principal */
+/* Formulaire principal */
 
 fieldset {
     width: 90%;
     max-width: 1050px;
     min-height: 570px;
-
     margin: -45px auto 0;
 
     border: none;
-    border-radius: 20px;
+    border-radius: 18px;
 
     display: flex;
     flex-direction: row;
@@ -103,13 +104,11 @@ fieldset {
     overflow: hidden;
     background: white;
 
-    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    box-shadow: 0 12px 35px rgba(0, 110, 160, 0.13);
 }
 
 
-/* =========================
-   PHOTO A GAUCHE
-========================= */
+/* Image à gauche */
 
 .info {
     width: 40%;
@@ -118,11 +117,8 @@ fieldset {
     flex-shrink: 0;
 }
 
-/* Image prend tout le parent */
-
 .info img {
     position: absolute;
-
     top: 0;
     left: 0;
 
@@ -136,27 +132,25 @@ fieldset {
 }
 
 
-/* =========================
-   FORMULAIRE A DROITE
-========================= */
+/* Formulaire à droite */
 
 fieldset form {
     width: 60%;
-    padding: 35px 40px;
+    padding: 40px;
     background: white;
 }
 
 form h2 {
     font-size: 25px;
-    color: #102b3f;
+    color: #087ca7;
     margin-bottom: 10px;
 }
 
 .description {
-    color: #87929c;
+    color: #8299a5;
     margin: 10px 0 25px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 
@@ -172,42 +166,38 @@ form h2 {
 
     font-size: 14px;
     font-weight: bold;
-    color: #34495e;
+    color: #34515f;
 }
 
 .champ input,
 .champ select,
 .champ textarea {
     width: 100%;
+    padding: 13px 14px;
 
-    padding: 12px 14px;
-
-    border: 1px solid #dce3e8;
-    border-radius: 8px;
+    border: 1px solid #d5eaf2;
+    border-radius: 9px;
 
     outline: none;
     font-size: 14px;
     font-family: inherit;
 
-    background: #fafbfc;
+    background: #f8fdff;
+    color: #24404d;
+
     transition: 0.3s;
 }
-
-
-/* Focus */
 
 .champ input:focus,
 .champ select:focus,
 .champ textarea:focus {
-    border-color: #35c69a;
-    box-shadow: 0 0 0 3px rgba(53,198,154,0.10);
+    border-color: #20a9d6;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(32, 169, 214, 0.12);
 }
 
-
-/* Textarea */
-
 .champ textarea {
-    height: 75px;
+    height: 85px;
     resize: vertical;
 }
 
@@ -218,11 +208,11 @@ form button {
     width: 100%;
     padding: 14px;
 
-    background: #159b77;
+    background: #20a9d6;
     color: white;
 
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
 
     font-size: 16px;
     font-weight: bold;
@@ -232,96 +222,219 @@ form button {
 }
 
 form button:hover {
-    background: #107b60;
+    background: #087ca7;
+    transform: translateY(-2px);
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* ========================================
+   PAGE TRANSACTIONS
+======================================== */
 
-footer {
+.titre-section {
     text-align: center;
-    padding: 25px;
+    margin: 40px 0 25px;
+    color: #087ca7;
+    font-size: 26px;
+}
 
-    background: #102b3f;
+
+/* Dashboard */
+
+.dashboard {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto 40px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.carte {
+    background: white;
+    padding: 25px 15px;
+
+    border-radius: 14px;
+    text-align: center;
+
+    box-shadow: 0 7px 22px rgba(0, 110, 160, 0.09);
+    border: 1px solid #e4f3f9;
+
+    transition: 0.3s;
+}
+
+.carte:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 110, 160, 0.13);
+}
+
+.carte h3 {
+    margin-bottom: 15px;
+    color: #58717e;
+    font-size: 15px;
+}
+
+.carte p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #159bc5;
+}
+
+
+/* Tableau */
+
+.tableau {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto 55px;
+
+    border-collapse: collapse;
+    background: white;
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0, 110, 160, 0.10);
+}
+
+.tableau th {
+    background: #20a9d6;
     color: white;
 
+    padding: 17px 15px;
+    text-align: left;
     font-size: 14px;
 }
 
+.tableau td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #eaf3f7;
+    font-size: 14px;
+}
 
-/* =========================
-   RESPONSIVE TABLETTE / MOBILE
-========================= */
+.tableau tr:last-child td {
+    border-bottom: none;
+}
+
+.tableau tbody tr:hover,
+.tableau tr:hover {
+    background: #effaff;
+    transition: 0.2s;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    text-align: center;
+    padding: 23px;
+
+    background: #087ca7;
+    color: white;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   RESPONSIVE TABLETTE
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    fieldset {
+        width: 95%;
+    }
+
+    fieldset form {
+        padding: 30px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
 
 @media screen and (max-width: 768px) {
 
     .haut {
-        height: 300px;
-        padding: 20px;
+        min-height: 260px;
+        padding: 20px 5% 40px;
     }
 
     .navbar {
         flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .navbar h2 {
-        font-size: 23px;
+        gap: 20px;
     }
 
     .navbar ul {
-        gap: 12px;
-        font-size: 12px;
+        gap: 18px;
     }
 
     .haut h1 {
-        font-size: 27px;
-        margin-top: 55px;
+        font-size: 28px;
+        margin-top: 45px;
     }
 
     .haut > p {
         font-size: 13px;
     }
 
+    /* Formulaire */
+
     .bas {
-        padding: 0 15px 50px;
+        padding: 0 15px 45px;
     }
 
     fieldset {
-        width: 95%;
+        width: 100%;
         flex-direction: column;
-        margin-top: -35px;
+        margin-top: -30px;
     }
-
-    /* Image au-dessus */
 
     .info {
         width: 100%;
-        height: 280px;
-        flex-shrink: 0;
+        height: 250px;
     }
-
-    .info img {
-        
-        width: 100%;
-        height: 100%;
-    }
-
-    /* Formulaire en dessous */
 
     fieldset form {
         width: 100%;
-        padding: 25px;
+        padding: 28px;
     }
 
+    /* Transactions */
+
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        width: 95%;
+        gap: 12px;
+    }
+
+    .tableau {
+        display: block;
+        width: 95%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .tableau th,
+    .tableau td {
+        padding: 13px 12px;
+    }
 }
 
 
-/* =========================
+/* ========================================
    PETITS TELEPHONES
-========================= */
+======================================== */
 
 @media screen and (max-width: 480px) {
 
@@ -330,115 +443,144 @@ footer {
     }
 
     .navbar ul {
-        gap: 15px;
+        gap: 20px;
     }
 
     .haut h1 {
-        font-size: 23px;
+        font-size: 24px;
     }
 
     .info {
-        height: 230px;
+        height: 210px;
     }
 
     fieldset form {
-        padding: 22px 18px;
+        padding: 24px 18px;
     }
 
     form h2 {
         font-size: 22px;
     }
 
-}
-
-
-/* =========================
-   PAGE TRANSACTIONS
-   ========================= */
-
-.titre-section {
-    text-align: center;
-    margin: 35px 0 20px;
-    color: #102b3f;
-}
-
-/* Dashboard */
-.dashboard {
-    width: 90%;
-    max-width: 1050px;
-    margin: 0 auto 40px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.carte {
-    background: white;
-    padding: 25px 15px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-}
-
-.carte h3 {
-    margin-bottom: 15px;
-    color: #102b3f;
-}
-
-.carte p {
-    font-size: 24px;
-    font-weight: bold;
-    color: #35c69a;
-}
-
-/* Tableau */
-.tableau {
-    width: 90%;
-    max-width: 1050px;
-    margin: 0 auto 50px;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-}
-
-.tableau th {
-    background: #102b3f;
-    color: white;
-    padding: 15px;
-    text-align: left;
-}
-
-.tableau td {
-    padding: 14px 15px;
-    border-bottom: 1px solid #eee;
-}
-
-.tableau tr:hover {
-    background: #f4f6f9;
-}
-
-/* Responsive Dashboard */
-@media (max-width: 900px) {
-    .dashboard {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Responsive Tableau */
-@media (max-width: 700px) {
     .dashboard {
         grid-template-columns: 1fr;
     }
 
-    .tableau {
-        width: 95%;
-        font-size: 14px;
+    .titre-section {
+        font-size: 22px;
     }
+}
 
-    .tableau th,
-    .tableau td {
-        padding: 10px;
-    }
+/* LOGIN PAGE */
+
+.login-container {
+    width: 400px;
+    max-width: 90%;
+    margin: 70px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container h1 {
+    color: #087e9b;
+    margin-bottom: 25px;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-container input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #b8dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #00a6c7;
+    box-shadow: 0 0 5px rgba(0, 166, 199, 0.2);
+}
+
+.login-container button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background-color: #00a6c7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background-color: #087e9b;
+}
+
+.login-message {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #ffe5e5;
+    color: #c62828;
+    border-radius: 8px;
+}
+
+.login-container p a {
+    color: #008da9;
+    text-decoration: none;
+}
+
+.login-container p a:hover {
+    text-decoration: underline;
+}
+
+/* Bouton Déconnexion dans le menu */
+
+.logout-btn {
+    background-color: transparent;
+    color: #00a6c7;
+    border: 1px solid #00a6c7;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #00a6c7;
+    color: white;
+}
+
+/* Espace entre formulaire et lien Login */
+
+
+.container .login-link {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #526b75;
+    font-size: 14px;
+}
+
+.login{
+    display: inline-block;
+    color: #00a6c7;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: 0.3s;
+}
+
+.container .login-link a:hover {
+    color: #087e9b;
+    text-decoration: underline;
 }

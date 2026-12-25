@@ -3,14 +3,25 @@
 
 require_once "connexion.php";
 
+//acceder
+require_once "check_auth.php";
+
+
 // Liste des transactions
+$user_id = $_SESSION["user_id"];
+
 $sql = "SELECT transactions.*, categories.name AS categorie
         FROM transactions
         INNER JOIN categories
         ON transactions.category_id = categories.id
+        WHERE transactions.user_id = ?
         ORDER BY transaction_date DESC, transactions.id DESC";
 
-$liste = $conn->query($sql);
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $user_id);
+$stmt->execute();
+
+$liste = $stmt->get_result();
 
 ?>
 
@@ -25,6 +36,7 @@ $liste = $conn->query($sql);
 
 <body>
 
+
 <header class="haut">
 
 <nav class="navbar">
@@ -33,6 +45,8 @@ $liste = $conn->query($sql);
     <ul>
         <li><a href="transaction.php">Accueil</a></li>
         <li><a href="transactions.php">Transactions</a></li>
+        <li><a href="logout.php" class="logout-btn">Déconnexion</a></li>
+
     </ul>
 </nav>
 
@@ -59,11 +73,11 @@ $liste = $conn->query($sql);
     <?php while ($row = $liste->fetch_assoc()): ?>
 
     <tr>
-        <td><?= htmlspecialchars($row['description']) ?></td>
-        <td><?= htmlspecialchars($row['categorie']) ?></td>
-        <td><?= htmlspecialchars($row['type']) ?></td>
+        <td><?= $row['description'] ?></td>
+        <td><?= $row['categorie'] ?></td>
+        <td><?= $row['type'] ?></td>
         <td><?= number_format($row['amount'], 2) ?> DH</td>
-        <td><?= htmlspecialchars($row['transaction_date']) ?></td>
+        <td><?= $row['transaction_date'] ?></td>
     </tr>
 
     <?php endwhile; ?>
